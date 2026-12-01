@@ -67,8 +67,8 @@ window.ADVIENTO = {
     {
       titulo: "Un día especial",
       regalo: true,
-      texto: "Aqui comienza algo que sera maravilloso.",
-      vale: "Vale por una vida juntos. Tú eliges el título, yo pongo las palomitas."
+      texto: "Aquí comienza algo que será maravilloso.",
+      vale: "Vale por una vida juntos. Tú y yo amándonos por siempre."
     },
     {
       titulo: "El café de los domingos",
@@ -97,9 +97,9 @@ window.ADVIENTO = {
       vale: "Vale por una cita sorpresa. Yo planeo, tú solo apareces."
     },
     {
-      titulo: "Tu voz",
+      titulo: "Cumpleaños de Rafita",
       regalo: true,
-      texto: "Cuando dices mi nombre de cierta manera se me olvida lo que iba a decir.\n\nMe pasa más de lo que admito."
+      texto: "Hoy celebramos que hace 7 años llegó nuestro Rafita.\n\nGracias por dejarme ser parte de la vida de mi niño precioso."
     },
     {
       titulo: "Tus manos",
