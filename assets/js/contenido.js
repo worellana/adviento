@@ -1,0 +1,149 @@
+/* ============================================================
+   CONTENIDO DEL CALENDARIO
+   ------------------------------------------------------------
+   Edita este archivo y nada más. Todo lo de aquí se pinta en la
+   página: el nombre, los textos y las 24 puertas.
+
+   Cada día acepta:
+     titulo : el título de la carta (obligatorio)
+     texto  : el mensaje (obligatorio). Puedes usar \n si quieres
+              separar párrafos.
+     vale   : un "vale por..." (opcional). Sale como cupón.
+     foto   : ruta a una imagen dentro de assets/img/ (opcional),
+              por ejemplo "assets/img/dia-03.jpg".
+   ============================================================ */
+
+window.ADVIENTO = {
+
+  // Cómo la llamas. Aparece en el título y en la firma.
+  nombre: "Mi amor",
+
+  // Quién firma. Déjalo vacío ("") y no se muestra.
+  remitente: "Tuyo, siempre",
+
+  // Año del calendario. 0 = el año en el que se abra la página
+  // (así no hay que tocarlo nunca).
+  anio: 0,
+
+  // Textos de la portada.
+  entradilla: "24 días, 24 razones y un par de vales que te vas a tener que cobrar.",
+  pie: "Hecho a mano, una puerta a la vez.",
+
+  // Música de fondo opcional. Pon la ruta a un mp3 y aparecerá
+  // un botón para encenderla (siempre empieza apagada).
+  musica: "",
+  // musica: "assets/audio/cancion.mp3",
+
+  // ------------------------------------------------------------
+  // LAS 24 PUERTAS. Cámbialas por las tuyas: recuerdos reales,
+  // apodos, planes, cosas que solo entendéis vosotros dos.
+  // ------------------------------------------------------------
+  dias: [
+    {
+      titulo: "Ya es diciembre",
+      texto: "Y lo primero que hice al despertar fue pensar en ti.\n\nSi estás leyendo esto, quedan 24 días para Navidad y yo quiero pasarlos todos contigo."
+    },
+    {
+      titulo: "Tu risa",
+      texto: "Me aparece en la cabeza a mitad del día, sin avisar, y se me queda la cara de tonto un rato.\n\nEs mi sonido favorito y no lo digo por quedar bien."
+    },
+    {
+      titulo: "Empieza el fin de semana",
+      texto: "Hoy no toca madrugar. Toca café largo, pijama y no hacer nada juntos.",
+      vale: "Vale por un desayuno en la cama. Tú eliges el día, yo me encargo del resto."
+    },
+    {
+      titulo: "La primera vez que te vi",
+      texto: "No sabía que estaba mirando a la persona con la que iba a querer quedarme.\n\nAhora lo sé. Y no lo cambiaría por nada."
+    },
+    {
+      titulo: "Tu forma de cuidar",
+      texto: "Te fijas en lo que nadie más ve: mi café, mi cansancio, el día raro que no cuento.\n\nGracias por hacerlo sin que te lo pida."
+    },
+    {
+      titulo: "Noche de cine",
+      texto: "Sin móviles, sin mirar la hora, sin elegir a medias.",
+      vale: "Vale por una noche de película. Tú eliges el título, yo pongo las palomitas."
+    },
+    {
+      titulo: "El café de los domingos",
+      texto: "Ese rato lento, sin nada urgente, con el mundo todavía a medio encender.\n\nEs mi parte favorita de la semana."
+    },
+    {
+      titulo: "Tu paciencia",
+      texto: "Conmigo, con el mundo y con los días que no salen como esperábamos.\n\nTe admiro más de lo que te digo en voz alta."
+    },
+    {
+      titulo: "Hoy te toca a ti",
+      texto: "Cierra los ojos y elige el momento. Yo me adapto.",
+      vale: "Vale por 20 minutos de masaje. Sin quejarme, sin mirar la hora."
+    },
+    {
+      titulo: "El futuro",
+      texto: "No sé exactamente cómo será todo. Sé que quiero verlo desde tu lado, y con eso me basta."
+    },
+    {
+      titulo: "Cuando te duermes primero",
+      texto: "Me quedo mirándote un segundo de más, siempre.\n\nY luego me acerco, por si acaso."
+    },
+    {
+      titulo: "Sorpresa",
+      texto: "El sábado lo entiendes. Solo te digo que te pongas guapa y que no preguntes.",
+      vale: "Vale por una cita sorpresa. Yo planeo, tú solo apareces."
+    },
+    {
+      titulo: "Tu voz",
+      texto: "Cuando dices mi nombre de cierta manera se me olvida lo que iba a decir.\n\nMe pasa más de lo que admito."
+    },
+    {
+      titulo: "Tus manos",
+      texto: "Las reconocería con los ojos cerrados. Y siempre encuentro las mías ahí, sin buscar."
+    },
+    {
+      titulo: "Algo dulce",
+      texto: "Me he propuesto aprender a hacerlo bien. Acepto críticas con la boca llena.",
+      vale: "Vale por tu postre favorito, hecho por mí. Aunque quede torcido."
+    },
+    {
+      titulo: "Los días difíciles",
+      texto: "No me quedo solo en los buenos. Ahí también estoy, y lo sabes.\n\nY si se me olvida decirlo, aquí queda escrito."
+    },
+    {
+      titulo: "Tu ambición",
+      texto: "Me encanta verte querer más, verte construir tu vida y que me dejes estar dentro de ella."
+    },
+    {
+      titulo: "Un abrazo",
+      texto: "De los que no se sueltan primero, de los que duran hasta que se pasa el día.",
+      vale: "Vale por un abrazo de 30 segundos. Cronometrado, en serio."
+    },
+    {
+      titulo: "Los planes pequeños",
+      texto: "Un súper, un paseo, un «¿ya llegaste?».\n\nAhí también vive el amor, en las cosas que no salen en las fotos."
+    },
+    {
+      titulo: "Escapada",
+      texto: "Dos días, una maleta pequeña y ninguna prisa.",
+      vale: "Vale por un fin de semana fuera. Tú eliges el sitio, yo conduzco."
+    },
+    {
+      titulo: "Tus chistes malos",
+      texto: "Te ríes de los míos y yo de los tuyos. Estamos empatados y me parece perfecto.",
+      vale: "Vale por una noche de juegos, con trampas permitidas solo para ti."
+    },
+    {
+      titulo: "Lo que viene",
+      texto: "Quedan días, y después más días. Qué suerte la mía de tenerlos contigo."
+    },
+    {
+      titulo: "Una carta",
+      texto: "En papel, con tinta, sin borrar y sin corrector. Te la doy cuando la termine, y ya casi está.",
+      vale: "Vale por una carta escrita a mano."
+    },
+    {
+      titulo: "Feliz Nochebuena",
+      texto: "Última puerta.\n\nEl mejor regalo de este año fuiste tú: por elegirme, por quedarte y por hacer que diciembre se sienta así.\n\nTe amo. Feliz Navidad.",
+      vale: "Vale por todo lo que viene. Sin fecha de caducidad."
+    }
+  ]
+};
