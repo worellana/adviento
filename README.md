@@ -2,6 +2,8 @@
 
 Un calendario de adviento de 24 puertas, hecho como sitio estático (sin build, sin dependencias). Se abre una puerta por día y cada una guarda una carta, una foto opcional y un vale. Algunas puertas van envueltas como regalo y se desenvuelven al abrirlas.
 
+Publicado en <https://worellana.github.io/adviento/>.
+
 ## Personalizarlo
 
 Todo el contenido está en **`assets/js/contenido.js`**. Ahí cambias:
@@ -12,6 +14,8 @@ Todo el contenido está en **`assets/js/contenido.js`**. Ahí cambias:
 - `entradilla`, `pie` — los textos de portada y pie.
 - `musica` — ruta a un mp3 opcional; si lo pones, aparece un botón para encenderla.
 - `dias` — las 24 cartas. Cada una acepta `titulo`, `texto`, `vale`, `foto` y `regalo`.
+
+Las puertas se abren a **medianoche en Guatemala (GMT-6)**, sin importar la zona horaria que tenga configurada el teléfono o la computadora: aunque el dispositivo esté en otra zona, el día 2 se abre a las 00:00 de Guatemala.
 
 ### Regalos envueltos
 

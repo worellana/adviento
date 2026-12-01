@@ -14,6 +14,17 @@
 
   const $ = (sel) => document.querySelector(sel);
 
+  /* ---------- Zona horaria ----------
+     Las puertas se abren a medianoche en Guatemala (GMT-6, sin horario de
+     verano) aunque el dispositivo esté configurado en otra zona. */
+  const ZONA_MS = -6 * 3600000;
+
+  /* Instante → reloj de Guatemala: se lee con getUTC* para no depender del sistema */
+  const relojGT = (t) => new Date(t + ZONA_MS);
+
+  /* 00:00 de Guatemala del día indicado, en milisegundos */
+  const medianocheGT = (a, mes, dia) => Date.UTC(a, mes, dia) - ZONA_MS;
+
   /* ---------- Fecha simulada (?fecha=2026-12-10) ---------- */
 
   const params = new URLSearchParams(location.search);
@@ -23,7 +34,7 @@
     if (!valor) return null;
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(valor);
     if (!m) return null;
-    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0);
+    const d = new Date(medianocheGT(Number(m[1]), Number(m[2]) - 1, Number(m[3])) + 12 * 3600000);
     return isNaN(d.getTime()) ? null : d;
   }
 
@@ -31,7 +42,7 @@
   const ahora = () => simulada || new Date();
   const verTodo = params.has("todo");
 
-  const anio = Number(C.anio) > 0 ? Number(C.anio) : ahora().getFullYear();
+  const anio = Number(C.anio) > 0 ? Number(C.anio) : relojGT(Date.now()).getUTCFullYear();
 
   /* ---------- Estado guardado ---------- */
 
@@ -60,7 +71,7 @@
   /* ---------- Reglas de desbloqueo ---------- */
 
   function desbloqueo(dia) {
-    return new Date(anio, 11, dia, 0, 0, 0, 0);
+    return new Date(medianocheGT(anio, 11, dia));
   }
 
   function puedeAbrir(dia) {
@@ -68,8 +79,8 @@
   }
 
   function diadeHoy() {
-    const d = ahora();
-    return d.getFullYear() === anio && d.getMonth() === 11 ? d.getDate() : 0;
+    const d = relojGT(ahora().getTime());
+    return d.getUTCFullYear() === anio && d.getUTCMonth() === 11 ? d.getUTCDate() : 0;
   }
 
   /* ---------- Pintar portada ---------- */
