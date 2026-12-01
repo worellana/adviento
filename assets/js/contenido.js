@@ -39,7 +39,7 @@ window.ADVIENTO = {
 
   // ------------------------------------------------------------
   // LAS 24 PUERTAS. Cámbialas por las tuyas: recuerdos reales,
-  // apodos, planes, cosas que solo entendéis vosotros dos.
+  // apodos, planes, cosas que solo entienden ustedes dos.
   // ------------------------------------------------------------
   dias: [
     {
@@ -61,11 +61,11 @@ window.ADVIENTO = {
     },
     {
       titulo: "Noche de cine",
-      texto: "Sin moviles, sin mirar la hora, sin elegir a medias.",
-      vale: "Vale por una noche de película. Tu eliges el título, yo pongo las palomitas."
+      texto: "Sin móviles, sin mirar la hora, sin elegir a medias.",
+      vale: "Vale por una noche de película. Tú eliges el título, yo pongo las palomitas."
     },
     {
-      titulo: "Un dia especial",
+      titulo: "Un día especial",
       regalo: true,
       texto: "Aqui comienza algo que sera maravilloso.",
       vale: "Vale por una vida juntos. Tú eliges el título, yo pongo las palomitas."
