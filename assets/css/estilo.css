@@ -326,6 +326,138 @@ main { position: relative; z-index: 2; }
   40% { opacity: 0; transform: scale(1.02); }
 }
 
+/* ---------- Puertas regalo ---------- */
+
+.puerta[data-regalo="si"] {
+  --lazo: clamp(8px, 1.05vw, 13px);
+  border-color: rgba(217, 178, 113, .55);
+  color: #24221b;
+}
+
+/* el papel que aparece debajo al desenvolver */
+.puerta[data-regalo="si"]:not([data-estado="abierta"]),
+.puerta[data-regalo="si"].abriendo {
+  background: linear-gradient(165deg, #f9f2e6 0%, #eadcc4 100%);
+}
+
+.puerta[data-regalo="si"] .candado { opacity: 0; }
+
+.envoltura {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.papel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background-image:
+    radial-gradient(rgba(240, 221, 182, .18) 1.3px, transparent 1.4px),
+    linear-gradient(150deg, #74262f 0%, #8c313b 55%, #5f2029 100%);
+  background-size: 13px 13px, 100% 100%;
+  transition: transform .4s var(--ease-out), opacity .34s ease;
+}
+.papel--izq { left: 0; }
+.papel--der { right: 0; }
+
+/* cintas */
+.papel::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--lazo);
+  margin-top: calc(var(--lazo) / -2);
+  background: linear-gradient(180deg, #ecd29b 0%, #d3a862 45%, #a97c3c 100%);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .18);
+}
+.papel--izq::before,
+.papel--der::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--lazo);
+  background: linear-gradient(90deg, #a97c3c, #ecd29b);
+}
+.papel--izq::before { right: 0; }
+.papel--der::before { left: 0; background: linear-gradient(90deg, #ecd29b, #a97c3c); }
+
+.mono {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(38px, 5.2vw, 54px);
+  height: auto;
+  color: #efd7a6;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 3px rgba(40, 10, 12, .45));
+  transition: transform .4s var(--ease-out), opacity .3s ease;
+}
+
+/* el número va como etiqueta mientras está envuelto */
+.puerta[data-regalo="si"]:not([data-estado="abierta"]) .num {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 3;
+  padding: 2px 8px 3px;
+  border-radius: 999px;
+  background: rgba(18, 12, 10, .58);
+  box-shadow: inset 0 0 0 1px rgba(240, 221, 182, .3);
+  color: #f8ecd2;
+  font-size: .78rem;
+  font-weight: 500;
+  line-height: 1.4;
+  transform: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* el 24 va con otro papel: dorado y cinta vino */
+.puerta[data-dia="24"][data-regalo="si"] .papel {
+  background-image:
+    radial-gradient(rgba(125, 43, 51, .16) 1.3px, transparent 1.4px),
+    linear-gradient(150deg, #f7ead0 0%, #e9d3a8 55%, #dcc08d 100%);
+  background-size: 13px 13px, 100% 100%;
+}
+.puerta[data-dia="24"][data-regalo="si"] .papel::after {
+  background: linear-gradient(180deg, #8f333d 0%, #6d2530 55%, #4e1a22 100%);
+}
+.puerta[data-dia="24"][data-regalo="si"] .papel--izq::before {
+  background: linear-gradient(90deg, #4e1a22, #8f333d);
+}
+.puerta[data-dia="24"][data-regalo="si"] .papel--der::before {
+  background: linear-gradient(90deg, #8f333d, #4e1a22);
+}
+.puerta[data-dia="24"][data-regalo="si"] .mono {
+  color: #6d2530;
+  filter: drop-shadow(0 2px 3px rgba(255, 250, 240, .5));
+}
+.puerta[data-dia="24"][data-regalo="si"]:not([data-estado="abierta"]) .num {
+  background: rgba(94, 31, 40, .82);
+}
+
+/* desenvolver */
+.puerta.abriendo .papel--izq {
+  transform: translate(-62%, -8%) rotate(-9deg);
+  opacity: 0;
+}
+.puerta.abriendo .papel--der {
+  transform: translate(62%, -8%) rotate(9deg);
+  opacity: 0;
+}
+.puerta.abriendo .mono {
+  transform: translate(-50%, -95%) scale(1.35) rotate(-14deg);
+  opacity: 0;
+}
+
+.puerta[data-estado="abierta"] .envoltura { display: none; }
+
 /* Puerta disponible */
 .puerta[data-estado="disponible"] {
   border-color: rgba(217, 178, 113, .48);
@@ -463,12 +595,30 @@ dialog::backdrop {
   box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .75);
 }
 
-dialog[open] .carta { animation: entrar .34s var(--ease-out) both; }
+dialog[open] .carta {
+  transform-origin: 50% 0;
+  animation: entrar .4s var(--ease-out) both;
+}
+dialog[open] .carta > :not(.cerrar) {
+  animation: asomar .5s var(--ease-out) both;
+}
+dialog[open] .carta > :nth-child(2) { animation-delay: .05s; }
+dialog[open] .carta > :nth-child(3) { animation-delay: .09s; }
+dialog[open] .carta > :nth-child(4) { animation-delay: .13s; }
+dialog[open] .carta > :nth-child(5) { animation-delay: .17s; }
+dialog[open] .carta > :nth-child(6) { animation-delay: .21s; }
+dialog[open] .carta > :nth-child(7) { animation-delay: .25s; }
 dialog[open]::backdrop { animation: velo .26s ease-out both; }
 dialog.cerrando .carta { animation: salir .16s var(--ease-out) both; }
 
 @keyframes entrar {
-  from { opacity: 0; transform: translateY(16px) scale(.965); }
+  from {
+    opacity: 0;
+    transform: perspective(1500px) rotateX(-9deg) translateY(20px) scale(.975);
+  }
+}
+@keyframes asomar {
+  from { opacity: 0; transform: translateY(12px); }
 }
 @keyframes salir {
   to { opacity: 0; transform: translateY(8px) scale(.985); }
@@ -558,6 +708,7 @@ dialog.cerrando .carta { animation: salir .16s var(--ease-out) both; }
 
 .cerrar {
   position: absolute;
+  z-index: 3;
   top: 14px;
   right: 14px;
   display: grid;
@@ -611,7 +762,8 @@ dialog.cerrando .carta { animation: salir .16s var(--ease-out) both; }
   .aviso { transition-duration: .01ms; }
   .puerta[data-hoy="si"]::before { animation: none; opacity: .6; }
   dialog[open] .carta,
+  dialog[open] .carta > :not(.cerrar),
   dialog[open]::backdrop,
-  dialog.cerrando .carta { animation-duration: .01ms; }
+  dialog.cerrando .carta { animation-duration: .01ms; animation-delay: 0s; }
   .puerta.sacudir { animation: none; }
 }

@@ -1,6 +1,6 @@
 # Calendario de adviento
 
-Un calendario de adviento de 24 puertas, hecho como sitio estático (sin build, sin dependencias). Se abre una puerta por día y cada una guarda una carta, una foto opcional y un vale.
+Un calendario de adviento de 24 puertas, hecho como sitio estático (sin build, sin dependencias). Se abre una puerta por día y cada una guarda una carta, una foto opcional y un vale. Algunas puertas van envueltas como regalo y se desenvuelven al abrirlas.
 
 ## Personalizarlo
 
@@ -11,7 +11,19 @@ Todo el contenido está en **`assets/js/contenido.js`**. Ahí cambias:
 - `anio` — el año del calendario (`0` = el año en curso).
 - `entradilla`, `pie` — los textos de portada y pie.
 - `musica` — ruta a un mp3 opcional; si lo pones, aparece un botón para encenderla.
-- `dias` — las 24 cartas. Cada una acepta `titulo`, `texto`, `vale` y `foto`.
+- `dias` — las 24 cartas. Cada una acepta `titulo`, `texto`, `vale`, `foto` y `regalo`.
+
+### Regalos envueltos
+
+Con `regalo: true` la puerta se ve como un regalo envuelto y, la primera vez que se abre, el papel y el lazo se separan antes de mostrar la carta. El 24 viene envuelto por defecto; los días 6, 13 y 20 también. Cámbialos a tu gusto (o quítalos) en `contenido.js`:
+
+```js
+{
+  titulo: "Tu voz",
+  regalo: true,
+  texto: "…"
+}
+```
 
 ### Fotos
 

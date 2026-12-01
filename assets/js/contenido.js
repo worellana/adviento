@@ -11,15 +11,18 @@
      vale   : un "vale por..." (opcional). Sale como cupón.
      foto   : ruta a una imagen dentro de assets/img/ (opcional),
               por ejemplo "assets/img/dia-03.jpg".
+     regalo : true para que la puerta parezca un regalo envuelto
+              y se desenvuelva al abrirla (opcional). El 24 siempre
+              va envuelto; el resto los eliges tú.
    ============================================================ */
 
 window.ADVIENTO = {
 
   // Cómo la llamas. Aparece en el título y en la firma.
-  nombre: "Mi amor",
+  nombre: "Mi Eliza",
 
   // Quién firma. Déjalo vacío ("") y no se muestra.
-  remitente: "Tuyo, siempre",
+  remitente: "Tu Williams",
 
   // Año del calendario. 0 = el año en el que se abra la página
   // (así no hay que tocarlo nunca).
@@ -62,6 +65,7 @@ window.ADVIENTO = {
     },
     {
       titulo: "Noche de cine",
+      regalo: true,
       texto: "Sin móviles, sin mirar la hora, sin elegir a medias.",
       vale: "Vale por una noche de película. Tú eliges el título, yo pongo las palomitas."
     },
@@ -93,6 +97,7 @@ window.ADVIENTO = {
     },
     {
       titulo: "Tu voz",
+      regalo: true,
       texto: "Cuando dices mi nombre de cierta manera se me olvida lo que iba a decir.\n\nMe pasa más de lo que admito."
     },
     {
@@ -123,6 +128,7 @@ window.ADVIENTO = {
     },
     {
       titulo: "Escapada",
+      regalo: true,
       texto: "Dos días, una maleta pequeña y ninguna prisa.",
       vale: "Vale por un fin de semana fuera. Tú eliges el sitio, yo conduzco."
     },
@@ -142,6 +148,7 @@ window.ADVIENTO = {
     },
     {
       titulo: "Feliz Nochebuena",
+      regalo: true,
       texto: "Última puerta.\n\nEl mejor regalo de este año fuiste tú: por elegirme, por quedarte y por hacer que diciembre se sienta así.\n\nTe amo. Feliz Navidad.",
       vale: "Vale por todo lo que viene. Sin fecha de caducidad."
     }
