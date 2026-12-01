@@ -94,6 +94,21 @@
     '<path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' +
     "</svg>";
 
+  const MONO =
+    '<svg class="mono" viewBox="0 0 56 40" aria-hidden="true" focusable="false">' +
+    '<path d="M26 19C18 9 8 7 5 12c-3 5 2 11 8 11 4 0 9-2 13-4Z" fill="currentColor"/>' +
+    '<path d="M30 19c8-10 18-12 21-7 3 5-2 11-8 11-4 0-9-2-13-4Z" fill="currentColor"/>' +
+    '<circle cx="28" cy="19" r="4.2" fill="currentColor"/>' +
+    '<path d="M24 22c-1 4-4 7-7 8M32 22c1 4 4 7 7 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>' +
+    "</svg>";
+
+  const ENVOLTURA =
+    '<span class="envoltura" aria-hidden="true">' +
+    '<span class="papel papel--izq"></span>' +
+    '<span class="papel papel--der"></span>' +
+    MONO +
+    "</span>";
+
   function estadoDe(dia) {
     if (abiertas.has(dia)) return "abierta";
     return puedeAbrir(dia) ? "disponible" : "bloqueada";
@@ -106,11 +121,15 @@
   }
 
   for (let dia = 1; dia <= TOTAL; dia++) {
+    const config = dias[dia - 1] || {};
+    const esRegalo = config.regalo === true;
+
     const b = document.createElement("button");
     b.type = "button";
     b.className = "puerta";
     b.dataset.dia = String(dia);
-    b.innerHTML = '<span class="num">' + dia + "</span>" + CANDADO;
+    b.dataset.regalo = esRegalo ? "si" : "no";
+    b.innerHTML = CANDADO + (esRegalo ? ENVOLTURA : "") + '<span class="num">' + dia + "</span>";
     b.addEventListener("click", () => tocar(dia, b));
     contenedor.appendChild(b);
     botones.set(dia, b);
@@ -326,6 +345,8 @@
       return;
     }
 
+    if (boton.dataset.animando === "si") return;
+
     const primeraVez = !abiertas.has(dia);
     if (primeraVez) {
       abiertas.add(dia);
@@ -333,14 +354,32 @@
     }
 
     ultimaPuerta = boton;
-    abrir(dia);
-    pintar();
 
-    if (primeraVez) {
+    const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const desenvolver = primeraVez && boton.dataset.regalo === "si" && !sinMovimiento;
+
+    function terminar() {
+      boton.classList.remove("abriendo");
+      delete boton.dataset.animando;
+      pintar();
+    }
+
+    if (desenvolver) {
+      boton.dataset.animando = "si";
+      boton.classList.add("abriendo");
       destellar(boton);
-      if (abiertas.size === TOTAL) {
-        setTimeout(() => mostrarAviso("24 de 24. Feliz Navidad."), 500);
-      }
+      setTimeout(() => {
+        abrir(dia);
+        terminar();
+      }, 430);
+    } else {
+      abrir(dia);
+      pintar();
+      if (primeraVez) destellar(boton);
+    }
+
+    if (primeraVez && abiertas.size === TOTAL) {
+      setTimeout(() => mostrarAviso("24 de 24. Feliz Navidad."), 700);
     }
   }
 
