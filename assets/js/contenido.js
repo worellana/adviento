@@ -71,7 +71,7 @@ window.ADVIENTO = {
       vale: "Vale por una vida juntos. Tú y yo amándonos por siempre."
     },
     {
-      titulo: "El café de los domingos",
+      titulo: "Café sin prisa",
       texto: "Ese rato lento, sin nada urgente, con el mundo todavía a medio encender.\n\nEs mi parte favorita de la semana."
     },
     {
