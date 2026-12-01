@@ -51,8 +51,8 @@ window.ADVIENTO = {
       texto: "Me aparece en la cabeza a mitad del día, sin avisar, y se me queda la cara de tonto un rato.\n\nEs mi sonido favorito y no lo digo por quedar bien."
     },
     {
-      titulo: "Empieza el fin de semana",
-      texto: "Hoy no toca madrugar. Toca café largo, pijama y no hacer nada juntos.",
+      titulo: "Modo lento",
+      texto: "Pienso en el café largo, en el pijama y en no hacer nada contigo.\n\nCuento las horas para eso.",
       vale: "Vale por un desayuno en la cama. Tú eliges el día, yo me encargo del resto."
     },
     {
@@ -93,7 +93,7 @@ window.ADVIENTO = {
     },
     {
       titulo: "Sorpresa",
-      texto: "El sábado lo entiendes. Solo te digo que te pongas guapa y que no preguntes.",
+      texto: "Esta noche lo entiendes. Solo te digo que te pongas guapa y que no preguntes.",
       vale: "Vale por una cita sorpresa. Yo planeo, tú solo apareces."
     },
     {
