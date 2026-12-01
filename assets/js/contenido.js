@@ -60,14 +60,15 @@ window.ADVIENTO = {
       texto: "No sabía que estaba mirando a la persona con la que iba a querer quedarme.\n\nAhora lo sé. Y no lo cambiaría por nada."
     },
     {
-      titulo: "Tu forma de cuidar",
-      texto: "Te fijas en lo que nadie más ve: mi café, mi cansancio, el día raro que no cuento.\n\nGracias por hacerlo sin que te lo pida."
+      titulo: "Noche de cine",
+      texto: "Sin moviles, sin mirar la hora, sin elegir a medias.",
+      vale: "Vale por una noche de película. Tu eliges el título, yo pongo las palomitas."
     },
     {
-      titulo: "Noche de cine",
+      titulo: "Un dia especial",
       regalo: true,
-      texto: "Sin móviles, sin mirar la hora, sin elegir a medias.",
-      vale: "Vale por una noche de película. Tú eliges el título, yo pongo las palomitas."
+      texto: "Aqui comienza algo que sera maravilloso.",
+      vale: "Vale por una vida juntos. Tú eliges el título, yo pongo las palomitas."
     },
     {
       titulo: "El café de los domingos",
