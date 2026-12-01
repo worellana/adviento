@@ -15,15 +15,15 @@
   const $ = (sel) => document.querySelector(sel);
 
   /* ---------- Zona horaria ----------
-     Las puertas se abren a medianoche en Guatemala (GMT-6, sin horario de
+     Las puertas se abren a medianoche en El Salvador (GMT-6, sin horario de
      verano) aunque el dispositivo esté configurado en otra zona. */
   const ZONA_MS = -6 * 3600000;
 
-  /* Instante → reloj de Guatemala: se lee con getUTC* para no depender del sistema */
-  const relojGT = (t) => new Date(t + ZONA_MS);
+  /* Instante → reloj de El Salvador: se lee con getUTC* para no depender del sistema */
+  const relojSV = (t) => new Date(t + ZONA_MS);
 
-  /* 00:00 de Guatemala del día indicado, en milisegundos */
-  const medianocheGT = (a, mes, dia) => Date.UTC(a, mes, dia) - ZONA_MS;
+  /* 00:00 de El Salvador del día indicado, en milisegundos */
+  const medianocheSV = (a, mes, dia) => Date.UTC(a, mes, dia) - ZONA_MS;
 
   /* ---------- Fecha simulada (?fecha=2026-12-10) ---------- */
 
@@ -34,7 +34,7 @@
     if (!valor) return null;
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(valor);
     if (!m) return null;
-    const d = new Date(medianocheGT(Number(m[1]), Number(m[2]) - 1, Number(m[3])) + 12 * 3600000);
+    const d = new Date(medianocheSV(Number(m[1]), Number(m[2]) - 1, Number(m[3])) + 12 * 3600000);
     return isNaN(d.getTime()) ? null : d;
   }
 
@@ -42,7 +42,7 @@
   const ahora = () => simulada || new Date();
   const verTodo = params.has("todo");
 
-  const anio = Number(C.anio) > 0 ? Number(C.anio) : relojGT(Date.now()).getUTCFullYear();
+  const anio = Number(C.anio) > 0 ? Number(C.anio) : relojSV(Date.now()).getUTCFullYear();
 
   /* ---------- Estado guardado ---------- */
 
@@ -71,7 +71,7 @@
   /* ---------- Reglas de desbloqueo ---------- */
 
   function desbloqueo(dia) {
-    return new Date(medianocheGT(anio, 11, dia));
+    return new Date(medianocheSV(anio, 11, dia));
   }
 
   function puedeAbrir(dia) {
@@ -79,7 +79,7 @@
   }
 
   function diadeHoy() {
-    const d = relojGT(ahora().getTime());
+    const d = relojSV(ahora().getTime());
     return d.getUTCFullYear() === anio && d.getUTCMonth() === 11 ? d.getUTCDate() : 0;
   }
 

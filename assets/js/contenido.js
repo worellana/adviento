@@ -93,8 +93,8 @@ window.ADVIENTO = {
     },
     {
       titulo: "Sorpresa",
-      texto: "Esta noche lo entiendes. Solo te digo que te pongas guapa y que no preguntes.",
-      vale: "Vale por una cita sorpresa. Yo planeo, tú solo apareces."
+      texto: "Hoy lo entiendes. Solo te digo que te pongas guapa y que no preguntes.",
+      vale: "Vale por una tarde de café y postre en un lugar nuevo para los dos."
     },
     {
       titulo: "Cumpleaños de Rafita",
@@ -128,10 +128,10 @@ window.ADVIENTO = {
       texto: "Un súper, un paseo, un «¿ya llegaste?».\n\nAhí también vive el amor, en las cosas que no salen en las fotos."
     },
     {
-      titulo: "Escapada",
+      titulo: "Picnic",
       regalo: true,
-      texto: "Dos días, una maleta pequeña y ninguna prisa.",
-      vale: "Vale por un fin de semana fuera. Tú eliges el sitio, yo conduzco."
+      texto: "Una cobija, comida hecha en casa y un rato sin reloj.",
+      vale: "Vale por un día de picnic: yo preparo la comida, tú eliges el parque o el mirador."
     },
     {
       titulo: "Tus chistes malos",
